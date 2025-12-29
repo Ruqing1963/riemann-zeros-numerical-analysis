@@ -1,0 +1,72 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage{authblk}
+\usepackage{hyperref} % Required for clickable links
+
+\geometry{margin=1in}
+
+% --- Hyperlink Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Resonance in Prime Number Distribution},
+    pdfpagemode=FullScreen,
+}
+
+\title{\textbf{Large-Scale Numerical Observation of Resonance in Prime Number Distribution via Damped Logarithmic Driving ($N=10^7$)}}
+
+\author{Ruqing Chen}
+\affil{GUT Geoservice Inc., Montreal, Canada \\ \texttt{ruqing@hotmail.com}}
+\date{December 29, 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a large-scale numerical experiment investigating the response of the prime number distribution under a heuristic damped logarithmic driving force. By expanding the sample size to the first $10^7$ primes, we observed a robust resonance peak at $\omega_{obs} \approx 14.159$. Crucially, this result represents a significant convergence towards the first Riemann zeta zero ($\gamma_1 \approx 14.135$), with the frequency shift reducing from $\Delta \omega \approx +0.098$ (at $N=50,000$) to $\Delta \omega \approx +0.024$ in the current study ($N=10^7$). The statistical significance of the peak ($Z \approx 2.21, p < 0.05$) confirms that the observed structural interaction aligns more closely with theoretical predictions as the computational scale increases.
+\end{abstract}
+
+\section{Introduction}
+The distribution of prime numbers and its connection to the zeros of the Riemann zeta function remains one of the most profound topics in number theory. This work explores a phenomenological approach by treating the prime sequence as a dynamic system subject to a damped logarithmic driving force.
+
+\section{Methodology}
+We performed a high-resolution frequency sweep on the first $N=10,000,000$ primes. The mapping function is defined as:
+\begin{equation}
+    f(p) = \lfloor p \ln 2 + \ln p + \phi + A \cdot p^{-\zeta} \cos(\omega \ln p) \rfloor
+\end{equation}
+where $\zeta = 0.1$ is the damping factor. To ensure the reproducibility of our results, the complete source code, including the vectorized Sieve of Eratosthenes and the scanning algorithms, has been made available at the project's GitHub repository: \url{https://github.com/Ruqing1963/riemann-zeros-numerical-analysis}.
+
+\section{Results}
+The experimental spectrum for $N=10^7$ reveals a distinct resonance peak at $\omega = 14.159$. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figure1_100M.png}
+    \caption{Measured resonance spectrum for $N=10,000,000$. The observed peak shows strong convergence towards the theoretical Riemann zero $\gamma_1 \approx 14.135$.}
+    \label{fig:resonance}
+\end{figure}
+
+The statistical analysis yields a Z-score of 2.21, corresponding to a maximum hit count of 572,390 against a mean background of 571,377.
+
+\section{Discussion}
+The key finding of this research is the observed convergence of the frequency shift. As the sample size increased from $N=50,000$ to $N=10^7$, the deviation from the theoretical zero decreased by approximately 76\%. This suggests that the frequency shift is a finite-size effect that diminishes as the prime density approaches asymptotic limits.
+
+\section*{Data Availability}
+The raw datasets supporting the findings of this study, including the resonance hit tables for $N=10^7$, are openly available in the "riemann-zeros-numerical-analysis" repository at: \\
+\url{https://github.com/Ruqing1963/riemann-zeros-numerical-analysis}
+
+\begin{thebibliography}{9}
+\bibitem{Riemann1859} Riemann, B. (1859). \textit{Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse}. Monatsberichte der Berliner Akademie.
+\bibitem{Montgomery1973} Montgomery, H. L. (1973). \textit{The pair correlation of zeros of the zeta function}. Proc. Sympos. Pure Math.
+\bibitem{Odlyzko1987} Odlyzko, A. M. (1987). \textit{On the distribution of spacings between zeros of the zeta function}. Mathematics of Computation.
+\end{thebibliography}
+
+\end{document}
