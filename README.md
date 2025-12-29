@@ -1,20 +1,21 @@
-# riemann-zeros-numerical-analysis
-Large-scale numerical study of resonance in prime number distribution via damped logarithmic driving (N=10^7)
-# Resonance in Prime Number Distribution (N=10^7)
+# Riemann Zeros Numerical Analysis (N=10^7)
 
-This repository contains the experimental data and source code for the paper:
-**"Large-Scale Numerical Observation of Resonance in Prime Number Distribution via Damped Logarithmic Driving"**
+This repository contains the numerical data and experimental code for the paper:
+**"Large-Scale Numerical Observation of Resonance in Prime Number Distribution"**
 
-## Contents
-- `Source_Data_N10M.csv`: The raw resonance hit counts for the first 10 million primes.
-- `Figure_N10M_Resonance.png`: High-resolution resonance spectrum plot.
-- `Prime_Resonance_Script.py`: Python script used for vectorized sieve and frequency sweep.
+## Overview
+We analyze the resonance patterns in the first 10 million prime numbers. 
+The core finding is the convergence of the observed resonance peak ($\omega \approx 14.159$) 
+towards the first Riemann zeta zero ($\gamma_1 \approx 14.135$).
 
-## Data Description
-The CSV file contains two columns:
-1. `Frequency`: The driving frequency $\omega$ scanned from 13.8 to 14.5.
-2. `Hits`: The number of primes captured at each frequency using the damped oscillator mapping.
+## Repository Structure
+- `/data`: Contains `DATA_N100M_Final.csv` (Hit counts for N=10M scan).
+- `/scripts`: Python source code for the vectorized sieve and frequency sweep.
+- `/plots`: High-resolution figures used in the manuscript.
+
+## Data Usage
+If you use this data or code in your research, please cite:
+> Chen, R. (2025). Large-Scale Numerical Observation of Resonance in Prime Number Distribution.
 
 ## Contact
 Ruqing Chen - ruqing@hotmail.com
-GUT Geoservice Inc., Montreal
